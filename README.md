@@ -31,19 +31,22 @@ Everything is configured through `.env`, see [.env.example](.env.example). It ho
 
 ```
 npm test                       # unit tests for the monitor (fake node, no network)
-node alert-test.js admin       # post a sample alert to the admin channel
-node alert-test.js chain       # post a sample alert to the community channel
+node scripts/alert-test.js admin       # post a sample alert to the admin channel
+node scripts/alert-test.js chain       # post a sample alert to the community channel
 ```
 
 ## Files
 
-| File | Purpose |
+| Path | Purpose |
 | --- | --- |
-| `index.js` | Discord client, the stats message and the schedules |
-| `monitor.js` | Reorg, branch, stall and node checks; keeps `state.json` |
-| `alerts.js` | Builds and sends the alert embeds |
-| `rpc.js` | Minimal node RPC client |
-| `explorer.js` | Explorer API client |
+| `src/index.js` | Discord client, the stats message and the schedules |
+| `src/monitor.js` | Reorg, branch, stall and node checks; keeps `state.json` in the project root |
+| `src/blocks.js` | New-block updates over ZMQ |
+| `src/alerts.js` | Builds and sends the alert embeds |
+| `src/rpc.js` | Minimal node RPC client |
+| `src/explorer.js` | Explorer API client |
+| `scripts/alert-test.js` | Sends a sample alert |
+| `test/` | Unit tests (`npm test`) |
 
 ## License
 

@@ -5,7 +5,7 @@
 const fs = require("fs");
 const path = require("path");
 
-const STATE_FILE = path.join(__dirname, "state.json");
+const STATE_FILE = path.join(__dirname, "..", "state.json");
 const HISTORY = 100; // blocks of height -> hash kept for reorg detection
 const DAY_MS = 24 * 3600 * 1000;
 const STALL_REMINDER_MS = 3600 * 1000;

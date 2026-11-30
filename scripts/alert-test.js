@@ -2,7 +2,7 @@
 // Usage: node alert-test.js [chain|admin]   (no argument: both)
 const { Client, GatewayIntentBits } = require("discord.js");
 require("dotenv").config();
-const { sendAlerts } = require("./alerts");
+const { sendAlerts } = require("../src/alerts");
 
 const only = process.argv[2];
 if (only && only !== "chain" && only !== "admin") {

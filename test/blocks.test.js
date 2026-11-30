@@ -1,6 +1,6 @@
 const test = require("node:test");
 const assert = require("node:assert");
-const { createBlockHandler } = require("../blocks");
+const { createBlockHandler } = require("../src/blocks");
 
 const noSleep = () => Promise.resolve();
 const quiet = () => {};

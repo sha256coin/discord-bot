@@ -1,6 +1,6 @@
 const test = require("node:test");
 const assert = require("node:assert");
-const { createMonitor, configFromEnv } = require("../monitor");
+const { createMonitor, configFromEnv } = require("../src/monitor");
 
 // A fake node: chain[h] is the block hash at height h on the active chain
 function fakeNode(len) {
