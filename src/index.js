@@ -38,6 +38,12 @@ function formatNumber(n) {
   return n.toString();
 }
 
+// US dollars: "$3,075" from 1,000 up, "$185.29" below, "N/A" without a number
+function formatUsd(n) {
+  if (!Number.isFinite(n) || n <= 0) return "N/A";
+  return "$" + n.toLocaleString("en-US", n >= 1000 ? { maximumFractionDigits: 0 } : { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+
 // Auto-format hashrate (H/s → KH/s → MH/s → GH/s → TH/s → PH/s)
 function formatHashrate(hashrate) {
   if (!hashrate || isNaN(hashrate)) return "N/A";
@@ -134,7 +140,10 @@ async function updateServerDescription() {
     if (results.every((r) => r.status === "rejected")) return;
 
     const health = monitor.getHealth();
-    const priceStr = price?.price ? `${price.price.toFixed(4)}` : "N/A";
+    // 6 decimals below 1 cent, else the price would show as 0.0015
+    const priceStr = price?.price ? price.price.toFixed(price.price < 0.01 ? 6 : 4) : "N/A";
+    const capStr = formatUsd(Number(price?.cap));
+    const liqStr = formatUsd(Number(price?.liquidity));
     const circulating = formatNumber(Number(supply?.circulatingSupply));
     const diffStr = formatDifficulty(difficulty);
     const hashStr = formatHashrate(hashrate);
@@ -142,6 +151,8 @@ async function updateServerDescription() {
 const description =
 `💠**SHA256Coin Network Stats**
  💰  Price: ${priceStr} $
+ 🏦  Market Cap: ${capStr}
+ 💧  Liquidity: ${liqStr}
  📦  Coin Supply: ${circulating} S256
  ⛏   Difficulty: ${diffStr}
  ⚡  Hashrate: ${hashStr}
@@ -153,6 +164,8 @@ const message = await channel.messages.fetch(process.env.MESSAGE_ID);
 const statsRows = [
   ["Block height", height?.toLocaleString("en-US") ?? "N/A"],
   ["Price", `$${priceStr}`],
+  ["Market cap", capStr],
+  ["Liquidity", liqStr],
   ["Hashrate", hashStr],
   ["Difficulty", diffStr],
   ["Supply", `${circulating} S256`],
