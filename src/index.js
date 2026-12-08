@@ -18,17 +18,6 @@ const client = new Client({
 const GUILD_ID = process.env.GUILD_ID;
 const LOGO_URL = "https://sha256coin.eu/s256_logo.png";
 
-//client.once("ready", async () => {
-//  console.log(`Logged in as ${client.user.tag}`);
-//
-//  const channel = await client.channels.fetch(process.env.CHANNEL_ID);
-
-  // Create the initial message ONCE
-//  const msg = await channel.send("Initializing S256 stats…");
-
-//  console.log("Message ID:", msg.id);
-//});
-
 // Format large numbers (supply, difficulty)
 function formatNumber(n) {
   if (n === null || n === undefined || isNaN(n)) return "N/A";

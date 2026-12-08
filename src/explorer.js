@@ -38,7 +38,7 @@ async function getMoneySupply() {
   return get("/api/supply"); // return the full JSON object
 }
 
-// price placeholder – returns "N/A" until markets exist
+// Price, market cap, liquidity and 24h change (the explorer reads NestEx)
 async function getPrice() {
   return get("/api/price");
 }
