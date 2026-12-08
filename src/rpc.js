@@ -1,6 +1,6 @@
 // rpc.js
 const axios = require("axios");
-require("dotenv").config();
+require("dotenv").config({ quiet: true });
 
 const RPC_URL = process.env.RPC_URL || "http://127.0.0.1:25332";
 

@@ -1,6 +1,6 @@
 // explorer.js
 const axios = require("axios");
-require("dotenv").config();
+require("dotenv").config({ quiet: true });
 
 const API = process.env.EXPLORER_API;
 

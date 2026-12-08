@@ -1,7 +1,7 @@
 // index.js
 const { Client, EmbedBuilder, GatewayIntentBits, PermissionFlagsBits } = require("discord.js");
 const cron = require("node-cron");
-require("dotenv").config();
+require("dotenv").config({ quiet: true });
 
 const api = require("./explorer");
 const rpc = require("./rpc");

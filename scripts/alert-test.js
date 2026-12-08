@@ -1,7 +1,7 @@
 // alert-test.js - posts a sample alert to the configured alert channels
 // Usage: node alert-test.js [chain|admin]   (no argument: both)
 const { Client, GatewayIntentBits } = require("discord.js");
-require("dotenv").config();
+require("dotenv").config({ quiet: true });
 const { sendAlerts } = require("../src/alerts");
 
 const only = process.argv[2];
